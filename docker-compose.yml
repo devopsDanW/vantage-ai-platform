@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    container_name: vantage-ai-platform-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/vantageaidb
+      ENV: local
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    container_name: vantage-ai-platform-db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=vantageaidb
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+
+
